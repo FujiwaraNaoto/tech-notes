@@ -1,0 +1,29 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import { url, formatDate } from '../utils';
+
+type Props = CollectionEntry<'blog'>['data'] & { minutes: number };
+const { title, description, pubDate, updatedDate, tags, minutes } = Astro.props;
+---
+<BaseLayout title={title} description={description}>
+  <article class="post">
+    <header class="post-header">
+      <h1>{title}</h1>
+      <p class="meta">
+        <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+        {updatedDate && <span>（更新: <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time>）</span>}
+        <span> · 約{minutes}分で読めます</span>
+      </p>
+      {tags.length > 0 && (
+        <p class="tags">
+          {tags.map((t) => <a class="tag" href={url(`tags/${t}/`)}>#{t}</a>)}
+        </p>
+      )}
+    </header>
+    <div class="prose">
+      <slot />
+    </div>
+  </article>
+  <p><a href={url('blog/')}>← 記事一覧へ</a></p>
+</BaseLayout>

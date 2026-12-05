@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostList from '../components/PostList.astro';
+import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import { getPublishedPosts } from '../lib/posts';
+import { url } from '../utils';
+
+const posts = (await getPublishedPosts()).slice(0, 10);
+---
+<BaseLayout title={SITE_TITLE}>
+  <section class="hero">
+    <h1>{SITE_TITLE}</h1>
+    <p>{SITE_DESCRIPTION}</p>
+  </section>
+  <h2>最新の記事</h2>
+  <PostList posts={posts} />
+  <p><a href={url('blog/')}>すべての記事 →</a></p>
+</BaseLayout>
